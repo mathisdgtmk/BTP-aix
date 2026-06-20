@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisan Falck Couverture — Couvreur Aix-en-Provence</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   PALETTE TOITURE
+   Terre cuite  : #C2572B (tuile provençale)
+   Ardoise      : #3D4F5C
+   Zinc         : #7A9BAF
+   Fond chaud   : #FAF7F4
+   Fond sombre  : #1E2B32 (nuit ardoise)
+   Ligne        : #E8DDD6
+   ============================================= */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#FAF7F4;color:#1E2B32;font-size:15px;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:70px;background:rgba(30,43,50,.96);backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-roof{width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.logo-roof svg{width:38px;height:38px}
+.logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;color:#FAF7F4;letter-spacing:.5px;line-height:1.1}
+.logo-text span{display:block;font-size:10px;font-weight:600;color:#7A9BAF;letter-spacing:2.5px;text-transform:uppercase;margin-top:1px}
+nav ul{list-style:none;display:flex;gap:32px;align-items:center}
+nav ul a{font-size:13px;font-weight:500;color:rgba(255,255,255,.55);letter-spacing:.3px;transition:color .2s}
+nav ul a:hover{color:#C2572B}
+.nav-cta{background:#C2572B;color:#fff !important;padding:9px 22px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.5px;transition:background .2s}
+.nav-cta:hover{background:#a8461f !important}
+.nav-tel{font-size:13px;font-weight:600;color:#7A9BAF !important;letter-spacing:.5px}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;display:flex;align-items:flex-end}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+
+/* tuile pattern overlay */
+.hero-pattern{position:absolute;inset:0;opacity:.08;background-image:
+  repeating-linear-gradient(
+    -30deg,
+    transparent,
+    transparent 28px,
+    rgba(194,87,43,.6) 28px,
+    rgba(194,87,43,.6) 30px
+  ),
+  repeating-linear-gradient(
+    60deg,
+    transparent,
+    transparent 28px,
+    rgba(194,87,43,.4) 28px,
+    rgba(194,87,43,.4) 30px
+  );
+z-index:1}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(110deg,rgba(14,22,28,.92) 0%,rgba(14,22,28,.6) 55%,rgba(14,22,28,.15) 100%);z-index:2}
+.hero-content{position:relative;z-index:3;padding:0 60px 100px;max-width:780px}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.eyebrow-line{width:32px;height:2px;background:#C2572B}
+.eyebrow-text{font-size:11px;font-weight:600;letter-spacing:3.5px;color:#C2572B;text-transform:uppercase}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(60px,9vw,104px);line-height:.88;text-transform:uppercase;color:#fff;margin-bottom:26px}
+.hero-title .line-accent{color:#C2572B}
+.hero-title .line-zinc{color:#7A9BAF}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.6);max-width:400px;line-height:1.72;margin-bottom:38px}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn-main{background:#C2572B;color:#fff;padding:16px 32px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:.5px;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-main:hover{background:#a8461f;transform:translateY(-2px)}
+.btn-main svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.btn-main:hover svg{transform:translateX(3px)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);padding:16px 28px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:.5px;transition:all .2s;display:inline-block}
+.btn-ghost:hover{border-color:#7A9BAF;color:#7A9BAF}
+.hero-urgence{margin-top:22px;font-size:13px;color:rgba(255,255,255,.35)}
+.hero-urgence a{color:#7A9BAF;font-weight:600}
+
+/* MATÉRIAUX BAND */
+.materiaux{background:#1E2B32;padding:0 60px;display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,.06)}
+.mat-item{flex:1;padding:20px 0;display:flex;align-items:center;gap:12px;border-right:1px solid rgba(255,255,255,.06)}
+.mat-item:last-child{border-right:none}
+.mat-color{width:28px;height:28px;border-radius:4px;flex-shrink:0}
+.mat-tuile{background:linear-gradient(135deg,#C2572B,#8C3518)}
+.mat-ardoise{background:linear-gradient(135deg,#3D4F5C,#2a3840)}
+.mat-zinc{background:linear-gradient(135deg,#7A9BAF,#4d7a91)}
+.mat-cuivre{background:linear-gradient(135deg,#b5762a,#8a5219)}
+.mat-info p:first-child{font-size:12px;font-weight:700;color:#fff;letter-spacing:.5px}
+.mat-info p:last-child{font-size:11px;color:rgba(255,255,255,.35);margin-top:1px}
+.mat-pad{padding-left:24px}
+
+/* STATS */
+.stats{background:#FAF7F4;padding:52px 60px;display:flex;gap:0;border-bottom:1px solid #E8DDD6}
+.stat{flex:1;text-align:center;padding:0 16px;border-right:1px solid #E8DDD6}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;color:#C2572B;line-height:1}
+.stat-label{font-size:11px;font-weight:600;color:#8a9aA3;letter-spacing:1.5px;margin-top:6px;text-transform:uppercase}
+
+/* INTRO */
+.intro{background:#fff;padding:80px 60px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;border-bottom:1px solid #E8DDD6}
+.intro-img{border-radius:12px;overflow:hidden;height:380px;position:relative;box-shadow:0 16px 48px rgba(30,43,50,.12)}
+.intro-img img{width:100%;height:100%;object-fit:cover}
+.intro-badge{position:absolute;bottom:20px;left:20px;background:rgba(30,43,50,.88);backdrop-filter:blur(8px);border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.intro-badge-icon{width:32px;height:32px;background:#C2572B;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.intro-badge-icon svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro-badge p{font-size:11px;color:#fff;font-weight:600;line-height:1.4}
+.intro-badge span{color:rgba(255,255,255,.5);font-weight:400}
+.intro-text .section-eyebrow{margin-bottom:12px}
+.intro-text h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;text-transform:uppercase;color:#1E2B32;line-height:.95;margin-bottom:20px}
+.intro-text h2 em{color:#C2572B;font-style:normal}
+.intro-text p{font-size:14px;color:#4a5a65;line-height:1.8;margin-bottom:16px}
+.certifs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.certif{display:inline-flex;align-items:center;gap:6px;background:#FAF7F4;border:1px solid #E8DDD6;border-radius:20px;padding:5px 13px;font-size:11px;font-weight:600;color:#3D4F5C;letter-spacing:.3px}
+.certif svg{width:12px;height:12px;stroke:#C2572B;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* SECTION UTILS */
+.section-eyebrow{font-size:11px;letter-spacing:3.5px;color:#C2572B;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;text-transform:uppercase;color:#1E2B32;line-height:.95}
+.section-header{margin-bottom:52px}
+
+/* PRESTATIONS */
+.services{background:#FAF7F4;padding:90px 60px;border-top:1px solid #E8DDD6}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#E8DDD6;border:1px solid #E8DDD6;border-radius:12px;overflow:hidden}
+.service-card{background:#fff;padding:36px 28px;transition:background .2s;cursor:default}
+.service-card:hover{background:#FAF7F4}
+.service-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;color:#C2572B;letter-spacing:2px;margin-bottom:16px;opacity:.7}
+.service-icon-wrap{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.service-icon-wrap.tuile{background:linear-gradient(135deg,#f5e8e3,#eacfc6)}
+.service-icon-wrap.ardoise{background:linear-gradient(135deg,#dde4e8,#c8d5dc)}
+.service-icon-wrap.zinc{background:linear-gradient(135deg,#dde8ef,#c4d8e4)}
+.service-icon-wrap.facade{background:linear-gradient(135deg,#e8ebe6,#d5dbd2)}
+.service-icon-wrap.velux{background:linear-gradient(135deg,#faeee6,#f0d8c8)}
+.service-icon-wrap.urgence{background:linear-gradient(135deg,#fde8e8,#f8cece)}
+.service-icon-wrap svg{width:24px;height:24px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.service-icon-wrap.tuile svg,.service-icon-wrap.facade svg,.service-icon-wrap.velux svg{stroke:#C2572B}
+.service-icon-wrap.ardoise svg{stroke:#3D4F5C}
+.service-icon-wrap.zinc svg{stroke:#4d7a91}
+.service-icon-wrap.urgence svg{stroke:#c03030}
+.service-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;margin-bottom:10px;color:#1E2B32;letter-spacing:.3px}
+.service-desc{font-size:13px;color:#5a7080;line-height:1.65}
+
+/* GALERIE */
+.galerie{background:#1E2B32;padding:90px 60px}
+.galerie .section-title{color:#fff}
+.galerie .section-eyebrow{color:#7A9BAF}
+.galerie-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:220px 220px;gap:10px;margin-top:44px}
+.g1{grid-column:1/6;grid-row:1/2}
+.g2{grid-column:6/9;grid-row:1/2}
+.g3{grid-column:9/13;grid-row:1/2}
+.g4{grid-column:1/5;grid-row:2/3}
+.g5{grid-column:5/13;grid-row:2/3}
+.galerie-item{border-radius:8px;position:relative;overflow:hidden;background:#2a3840}
+.galerie-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.galerie-item:hover img{transform:scale(1.06)}
+.g-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,22,28,.82) 0%,rgba(14,22,28,.1) 60%)}
+.g-label{position:absolute;bottom:14px;left:16px;right:16px;z-index:2}
+.g-mat{display:inline-block;background:rgba(194,87,43,.85);color:#fff;font-size:9px;font-weight:700;letter-spacing:2px;padding:3px 9px;border-radius:3px;text-transform:uppercase;margin-bottom:6px}
+.g-mat.ardoise{background:rgba(61,79,92,.9)}
+.g-mat.zinc{background:rgba(77,122,145,.9)}
+.g-mat.facade{background:rgba(80,90,70,.9)}
+.g-desc{font-size:12px;color:rgba(255,255,255,.8);font-weight:500}
+
+/* PROCESS */
+.process{background:#fff;padding:90px 60px;border-top:1px solid #E8DDD6}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:52px}
+.process-step{position:relative}
+.process-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:52px;color:#E8DDD6;line-height:1;margin-bottom:12px}
+.process-icon{width:44px;height:44px;background:#FAF7F4;border:1px solid #E8DDD6;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.process-icon svg{width:20px;height:20px;stroke:#C2572B;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.process-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;color:#1E2B32;margin-bottom:8px}
+.process-desc{font-size:13px;color:#5a7080;line-height:1.65}
+.process-arrow{position:absolute;top:58px;right:-18px;color:#E8DDD6;font-size:20px;z-index:1}
+
+/* DEVIS */
+.devis{background:#FAF7F4;padding:90px 60px;border-top:1px solid #E8DDD6}
+.devis-inner{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}
+.devis-left h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;text-transform:uppercase;line-height:.95;margin-bottom:18px;color:#1E2B32}
+.devis-left p{color:#5a7080;line-height:1.75;font-size:14px;max-width:340px;margin-bottom:28px}
+.guarantees{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.guarantee{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:#3D4F5C}
+.g-check{width:20px;height:20px;border-radius:50%;background:#C2572B;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.g-check svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.contact-tel{padding:24px;background:#1E2B32;border-radius:10px}
+.contact-tel p{font-size:10px;font-weight:700;letter-spacing:2px;color:#7A9BAF;text-transform:uppercase;margin-bottom:8px}
+.contact-tel a{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:#fff;letter-spacing:1px;display:block;transition:color .2s}
+.contact-tel a:hover{color:#C2572B}
+.contact-tel address{font-style:normal;font-size:12px;color:rgba(255,255,255,.35);margin-top:6px}
+
+/* FORM */
+.form-wrap{background:#fff;border:1px solid #E8DDD6;border-radius:14px;padding:36px 32px;box-shadow:0 4px 32px rgba(30,43,50,.06)}
+.form-wrap h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;color:#1E2B32;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #E8DDD6}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:10px;letter-spacing:1.5px;color:#C2572B;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:#FAF7F4;border:1px solid #E8DDD6;border-radius:7px;padding:11px 14px;color:#1E2B32;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#a0b0ba}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#C2572B;box-shadow:0 0 0 3px rgba(194,87,43,.08);background:#fff}
+.form-group select{cursor:pointer;color:#3D4F5C;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a0b0ba' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-color:#FAF7F4}
+.form-group select option{color:#1E2B32;background:#fff}
+.form-group textarea{height:90px;resize:none;line-height:1.5}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-form{width:100%;background:#C2572B;color:#fff;padding:15px;border:none;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;letter-spacing:1px;cursor:pointer;margin-top:8px;text-transform:uppercase;transition:background .2s}
+.btn-form:hover{background:#a8461f}
+.form-note{text-align:center;font-size:11px;color:#a0b0ba;margin-top:10px}
+
+/* FOOTER */
+footer{background:#1E2B32;padding:44px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:3px solid #C2572B}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand svg{width:32px;height:32px}
+.footer-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:#fff;line-height:1}
+.footer-name span{display:block;font-size:10px;font-weight:600;color:#7A9BAF;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.footer-mid{text-align:center;font-size:12px;color:rgba(255,255,255,.35);line-height:1.9}
+footer p:last-child{font-size:11px;color:rgba(255,255,255,.2)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  nav ul{display:none}
+  .hero-content{padding:0 20px 70px}
+  .materiaux{padding:0 20px;flex-wrap:wrap}
+  .mat-item{flex:calc(50% - 1px);padding:16px 0}
+  .mat-pad{padding-left:0}
+  .stats{padding:36px 20px;flex-wrap:wrap}
+  .stat{flex:calc(50% - 1px);border:none;border-bottom:1px solid #E8DDD6;padding:16px 0}
+  .intro{padding:50px 20px;grid-template-columns:1fr;gap:32px}
+  .intro-img{height:240px}
+  .services{padding:60px 20px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .galerie{padding:60px 20px}
+  .galerie-grid{grid-template-columns:1fr 1fr;grid-template-rows:170px 170px 170px}
+  .g1{grid-column:1/2;grid-row:1/2}
+  .g2{grid-column:2/3;grid-row:1/2}
+  .g3{grid-column:1/2;grid-row:2/3}
+  .g4{grid-column:2/3;grid-row:2/3}
+  .g5{grid-column:1/3;grid-row:3/4}
+  .process{padding:60px 20px}
+  .process-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .process-arrow{display:none}
+  .devis{padding:60px 20px}
+  .devis-inner{grid-template-columns:1fr;gap:36px}
+  footer{flex-direction:column;text-align:center;padding:32px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-roof">
+      <svg viewBox="0 0 38 38" fill="none">
+        <path d="M4 20L19 6L34 20" stroke="#C2572B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 17V31a1 1 0 001 1h20a1 1 0 001-1V17" stroke="#7A9BAF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 32v-8h10v8" stroke="#7A9BAF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- tuiles stylisées -->
+        <path d="M8 20 Q12 19 16 20 Q20 19 24 20 Q28 19 30 20" stroke="#C2572B" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+        <path d="M8 23 Q12 22 16 23 Q20 22 24 23 Q28 22 30 23" stroke="#C2572B" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="logo-text">Falck Couverture<span>Artisan — Aix-en-Provence</span></div>
+  </div>
+  <ul>
+    <li><a href="#services">Prestations</a></li>
+    <li><a href="#galerie">Réalisations</a></li>
+    <li><a href="#devis">Contact</a></li>
+    <li><a href="tel:0801352670" class="nav-tel">0801 352 670</a></li>
+    <li><a href="#devis" class="nav-cta">Devis gratuit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <!-- Photo vue plongeante sur toiture tuiles - remplace par ta photo -->
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=85" alt="Toiture — Artisan Falck Couverture">
+  </div>
+  <div class="hero-pattern"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="eyebrow-line"></div><span>Couvreur certifié — Région PACA</span></div>
+    <h1 class="hero-title">
+      <span class="line-accent">Toiture.</span><br>
+      Charpente.<br>
+      <span class="line-zinc">Zinguerie.</span>
+    </h1>
+    <p class="hero-sub">Artisan couvreur à Aix-en-Provence depuis plus de 15 ans. Tuiles, ardoise, zinc, ravalement — neuf et rénovation.</p>
+    <div class="hero-actions">
+      <a href="#devis" class="btn-main">
+        Devis gratuit
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#galerie" class="btn-ghost">Voir les réalisations</a>
+    </div>
+    <p class="hero-urgence">Urgence toiture ? Appelez maintenant : <a href="tel:0801352670">0801 352 670</a></p>
+  </div>
+</section>
+
+<!-- MATÉRIAUX BAND -->
+<div class="materiaux">
+  <div class="mat-item mat-pad">
+    <div class="mat-color mat-tuile"></div>
+    <div class="mat-info"><p>Tuiles</p><p>Terre cuite · Béton</p></div>
+  </div>
+  <div class="mat-item mat-pad">
+    <div class="mat-color mat-ardoise"></div>
+    <div class="mat-info"><p>Ardoise</p><p>Naturelle · Fibre-ciment</p></div>
+  </div>
+  <div class="mat-item mat-pad">
+    <div class="mat-color mat-zinc"></div>
+    <div class="mat-info"><p>Zinc</p><p>Joint debout · Bacs</p></div>
+  </div>
+  <div class="mat-item mat-pad">
+    <div class="mat-color mat-cuivre"></div>
+    <div class="mat-info"><p>Cuivre</p><p>Gouttières · Zinguerie déco</p></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">+300</div><div class="stat-label">Chantiers réalisés</div></div>
+  <div class="stat"><div class="stat-num">15 ans</div><div class="stat-label">D'expérience</div></div>
+  <div class="stat"><div class="stat-num">4.9 ★</div><div class="stat-label">Note Google</div></div>
+  <div class="stat"><div class="stat-num">48h</div><div class="stat-label">Délai de devis</div></div>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-img reveal">
+    <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80" alt="Couvreur en intervention">
+    <div class="intro-badge">
+      <div class="intro-badge-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <p>Assuré décennale<br><span>Artisan qualifié RGE</span></p>
+    </div>
+  </div>
+  <div class="intro-text reveal">
+    <p class="section-eyebrow">Qui sommes-nous</p>
+    <h2>L'artisan qui <em>monte</em> sur votre toit.</h2>
+    <p>Chez Artisan Falck Couverture, chaque chantier est traité avec le même soin que s'il s'agissait de notre propre maison. Nous intervenons auprès des particuliers, des professionnels et des collectivités sur toute la région PACA.</p>
+    <p>Que ce soit pour une réfection complète de toiture, une réparation urgente après tempête ou la pose de gouttières en zinc, vous avez la garantie d'un travail dans les règles de l'art, avec les matériaux adaptés à votre projet.</p>
+    <div class="certifs">
+      <span class="certif"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>RGE certifié</span>
+      <span class="certif"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Décennale</span>
+      <span class="certif"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Neuf & rénovation</span>
+      <span class="certif"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Devis gratuit 48h</span>
+      <span class="certif"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Urgences toiture</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRESTATIONS -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Nos expertises</p>
+    <h2 class="section-title">Nos prestations</h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon-wrap tuile">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M3 10.5V21h18V10.5"/><path d="M3 14h18M3 17.5h18M9 10.5v10.5M15 10.5v10.5"/></svg>
+      </div>
+      <p class="service-name">Couverture tuiles</p>
+      <p class="service-desc">Pose et rénovation de toiture en tuiles terre cuite ou béton. Roman, canal, plate, faîtage. Étanchéité garantie 10 ans.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon-wrap ardoise">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/><path d="M8 21v-5l4-3 4 3v5"/></svg>
+      </div>
+      <p class="service-name">Ardoise & zinc</p>
+      <p class="service-desc">Couverture en ardoise naturelle ou en zinc joint debout. Finition soignée, parfaite pour les maisons de caractère.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon-wrap zinc">
+        <svg viewBox="0 0 24 24"><path d="M2 12s2-5 10-5 10 5 10 5-2 5-10 5-10-5-10-5z"/><path d="M2 17c2 2 5 3 10 3s8-1 10-3"/></svg>
+      </div>
+      <p class="service-name">Zinguerie & gouttières</p>
+      <p class="service-desc">Pose de gouttières, chéneaux, solins, faîtages métalliques. Zinc, cuivre, alu, PVC. Évacuation des eaux optimale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon-wrap facade">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <p class="service-name">Ravalement de façade</p>
+      <p class="service-desc">Nettoyage, réparation et habillage des façades. Enduits, peintures extérieures, ITE (isolation par l'extérieur).</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon-wrap velux">
+        <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M5 12h14M12 5v14"/></svg>
+      </div>
+      <p class="service-name">Velux & charpente</p>
+      <p class="service-desc">Pose de fenêtres de toit, sorties de toit, ventilation de combles. Diagnostic et traitement de charpente bois.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-icon-wrap urgence">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <p class="service-name">Urgences & réparations</p>
+      <p class="service-desc">Intervention rapide après tempête, tuile cassée, fuite. Bâchage d'urgence et réparation dans les 72h.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie" id="galerie">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Notre travail</p>
+    <h2 class="section-title">Réalisations</h2>
+  </div>
+  <div class="galerie-grid reveal">
+    <div class="galerie-item g1">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80" alt="Toiture tuiles">
+      <div class="g-overlay"></div>
+      <div class="g-label"><span class="g-mat">Tuiles romanes</span><p class="g-desc">Réfection complète — villa Aix-en-Provence</p></div>
+    </div>
+    <div class="galerie-item g2">
+      <img src="https://images.unsplash.com/photo-1509822929464-92b27fc0ad80?w=600&q=80" alt="Charpente">
+      <div class="g-overlay"></div>
+      <div class="g-label"><span class="g-mat ardoise">Charpente</span><p class="g-desc">Rénovation ossature bois</p></div>
+    </div>
+    <div class="galerie-item g3">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Ardoise">
+      <div class="g-overlay"></div>
+      <div class="g-label"><span class="g-mat ardoise">Ardoise</span><p class="g-desc">Pose ardoise naturelle</p></div>
+    </div>
+    <div class="galerie-item g4">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Façade">
+      <div class="g-overlay"></div>
+      <div class="g-label"><span class="g-mat facade">Façade</span><p class="g-desc">Ravalement enduit — Marseille</p></div>
+    </div>
+    <div class="galerie-item g5">
+      <img src="https://images.unsplash.com/photo-1505843513577-22bb7d21e455?w=1000&q=80" alt="Zinc joint debout">
+      <div class="g-overlay"></div>
+      <div class="g-label"><span class="g-mat zinc">Zinc joint debout</span><p class="g-desc">Toiture zinc sur maison contemporaine — Pertuis</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Comment ça marche</p>
+    <h2 class="section-title">Votre projet en 4 étapes</h2>
+  </div>
+  <div class="process-grid reveal">
+    <div class="process-step">
+      <div class="process-num">01</div>
+      <div class="process-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 1h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.17 9.2a16 16 0 006.6 6.6l1.56-1.56a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+      <p class="process-name">Prise de contact</p>
+      <p class="process-desc">Appelez-nous ou remplissez le formulaire. Réponse garantie sous 24h.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <div class="process-num">02</div>
+      <div class="process-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+      <p class="process-name">Visite sur site</p>
+      <p class="process-desc">Déplacement gratuit pour évaluer votre toiture et établir un diagnostic précis.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <div class="process-num">03</div>
+      <div class="process-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+      <p class="process-name">Devis détaillé</p>
+      <p class="process-desc">Chiffrage précis, matériaux spécifiés, délais clairs. Aucune mauvaise surprise.</p>
+      <div class="process-arrow">→</div>
+    </div>
+    <div class="process-step">
+      <div class="process-num">04</div>
+      <div class="process-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <p class="process-name">Réalisation & livraison</p>
+      <p class="process-desc">Chantier propre, photos régulières, réception contradictoire à la fin des travaux.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEVIS -->
+<section class="devis" id="devis">
+  <div class="devis-inner">
+    <div class="devis-left reveal">
+      <p class="section-eyebrow">Gratuit & sans engagement</p>
+      <h2>Demandez<br>votre devis</h2>
+      <p>Réponse garantie sous 48h. Déplacement sur site offert dans un rayon de 50 km autour d'Aix-en-Provence.</p>
+      <div class="guarantees">
+        <div class="guarantee"><div class="g-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Devis détaillé, clair et transparent</span></div>
+        <div class="guarantee"><div class="g-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Artisan RGE — assurance décennale</span></div>
+        <div class="guarantee"><div class="g-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Respect des délais contractuels</span></div>
+        <div class="guarantee"><div class="g-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Photos de chantier hebdomadaires</span></div>
+        <div class="guarantee"><div class="g-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Intervention urgence sous 72h</span></div>
+      </div>
+      <div class="contact-tel">
+        <p>Appelez directement</p>
+        <a href="tel:0801352670">0801 352 670</a>
+        <address>1140 rue André Ampère, 13080 Aix-en-Provence</address>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="form-wrap">
+        <h3>Votre demande de devis</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Prénom</label><input type="text" placeholder="Jean"></div>
+          <div class="form-group"><label>Nom</label><input type="text" placeholder="Martin"></div>
+        </div>
+        <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="06 XX XX XX XX"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="jean.martin@email.com"></div>
+        <div class="form-group">
+          <label>Type de travaux</label>
+          <select>
+            <option value="" disabled selected>Sélectionner...</option>
+            <option>Couverture tuiles</option>
+            <option>Ardoise</option>
+            <option>Zinc / joint debout</option>
+            <option>Zinguerie / gouttières</option>
+            <option>Charpente</option>
+            <option>Ravalement de façade</option>
+            <option>Velux / fenêtre de toit</option>
+            <option>Urgence / fuite</option>
+            <option>Diagnostic / entretien</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Votre projet</label>
+          <textarea placeholder="Ex : réfection toiture maison 150m², tuiles romanes existantes, charpente à vérifier..."></textarea>
+        </div>
+        <button class="btn-form" type="button">Envoyer ma demande →</button>
+        <p class="form-note">Réponse sous 48h · Sans engagement · Déplacement offert</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <svg viewBox="0 0 32 32" fill="none">
+      <path d="M4 17L16 5L28 17" stroke="#C2572B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7 15V27H25V15" stroke="#7A9BAF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="footer-name">Falck Couverture<span>Artisan — Aix-en-Provence</span></div>
+  </div>
+  <div class="footer-mid">
+    <p>1140 rue André Ampère — 13080 Aix-en-Provence</p>
+    <p>0801 352 670 · Couverture · Zinguerie · Charpente · Ravalement</p>
+  </div>
+  <p>© 2025 Artisan Falck Couverture — Tous droits réservés</p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.07 });
+reveals.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
